@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EUR/USD Prediction - AI Trading Signal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💱 EUR/USD AI Prediction</h1>
+            <p class="subtitle">Advanced Machine Learning Trading Signals</p>
+        </header>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">Model Status:</span>
+                <span id="modelStatus" class="status-value">Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Architecture:</span>
+                <span id="modelArch" class="status-value">Loading...</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="input-section">
+                <h2>📊 Market Data Input</h2>
+                <p class="help-text">Enter the latest 98 technical indicators for EUR/USD prediction</p>
+
+                <div class="input-method-toggle">
+                    <button id="jsonBtn" class="toggle-btn active">JSON Input</button>
+                    <button id="csvBtn" class="toggle-btn">CSV Input</button>
+                </div>
+
+                <div id="jsonInput" class="input-container">
+                    <label for="featuresJson">Paste JSON Array (98 features):</label>
+                    <textarea
+                        id="featuresJson"
+                        placeholder='Example: [28.9, 31.07, 40.01, ...]'
+                        rows="6"
+                    ></textarea>
+                    <div class="input-info">
+                        <p>Format: 96 technical indicators + hour (0-23) + dayOfWeek (1-7)</p>
+                    </div>
+                </div>
+
+                <div id="csvInput" class="input-container" style="display: none;">
+                    <label for="featuresCsv">Paste CSV values (comma-separated):</label>
+                    <textarea
+                        id="featuresCsv"
+                        placeholder="28.9,31.07,40.01,40.51,39.95,41.98,..."
+                        rows="6"
+                    ></textarea>
+                </div>
+
+                <button id="predictBtn" class="predict-btn">
+                    <span class="btn-icon">🎯</span>
+                    Get Prediction
+                </button>
+
+                <button id="sampleBtn" class="sample-btn">
+                    Load Sample Data
+                </button>
+            </div>
+
+            <div class="result-section">
+                <h2>🎯 Prediction Result</h2>
+                <div id="resultContainer" class="result-container">
+                    <div class="empty-state">
+                        <div class="empty-icon">📈</div>
+                        <p>Enter market data and click "Get Prediction" to see results</p>
+                    </div>
+                </div>
+
+                <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing market data...</p>
+                </div>
+
+                <div id="predictionResult" class="prediction-result" style="display: none;">
+                    <div class="signal-badge" id="signalBadge">
+                        <span id="signalText"></span>
+                    </div>
+
+                    <div class="confidence-meter">
+                        <h3>Confidence</h3>
+                        <div class="confidence-bar">
+                            <div id="confidenceBar" class="confidence-fill"></div>
+                        </div>
+                        <p id="confidenceText" class="confidence-text"></p>
+                    </div>
+
+                    <div class="probabilities">
+                        <div class="prob-item buy">
+                            <div class="prob-label">Buy Probability</div>
+                            <div class="prob-value" id="buyProb">0%</div>
+                            <div class="prob-bar">
+                                <div id="buyBar" class="prob-fill"></div>
+                            </div>
+                        </div>
+                        <div class="prob-item sell">
+                            <div class="prob-label">Sell Probability</div>
+                            <div class="prob-value" id="sellProb">0%</div>
+                            <div class="prob-bar">
+                                <div id="sellBar" class="prob-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="errorContainer" class="error-container" style="display: none;">
+                    <h3>⚠️ Error</h3>
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by Rust + Burn ML Framework</p>
+            <p class="disclaimer">Disclaimer: This is for educational purposes only. Not financial advice.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
